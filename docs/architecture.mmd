@@ -1,0 +1,24 @@
+flowchart LR
+    U[User] --> UI[Streamlit UI]
+
+    UI --> Choice{Data source}
+
+    Choice --> Local[Local RDF/Turtle KG]
+    Choice --> WD[Live Wikidata Endpoint]
+
+    Local --> RDFStore[rdflib Graph Store]
+    WD --> SPARQLWrapper[SPARQLWrapper Client]
+
+    UI --> NLQ[Natural Language Question]
+    NLQ --> Classifier[Question Classifier / NL to SPARQL Mapper]
+    Classifier --> Query[SPARQL Query]
+
+    Query --> RDFStore
+    Query --> SPARQLWrapper
+
+    RDFStore --> Results[Structured Results]
+    SPARQLWrapper --> Results
+
+    Results --> Reasoner[LLM Reasoning Layer]
+    Reasoner --> Answer[Readable Answer + Table + SPARQL]
+    Answer --> UI

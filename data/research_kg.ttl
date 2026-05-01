@@ -1,0 +1,45 @@
+@prefix ex: <http://example.org/kg/> .
+@prefix schema: <https://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:Paper_GraphRAG a schema:ScholarlyArticle ;
+    schema:name "GraphRAG: Knowledge Graphs for Retrieval Augmented Generation" ;
+    schema:author ex:Alice_Rao ;
+    schema:about ex:Knowledge_Graph, ex:RAG ;
+    schema:datePublished "2024"^^xsd:gYear ;
+    ex:usesTechnology ex:SPARQL, ex:LLM .
+
+ex:Paper_FAIR_KG a schema:ScholarlyArticle ;
+    schema:name "FAIR Knowledge Graphs for Research Data Management" ;
+    schema:author ex:Ben_Meier ;
+    schema:about ex:FAIR_Data, ex:Ontology, ex:Knowledge_Graph ;
+    schema:datePublished "2023"^^xsd:gYear ;
+    ex:usesTechnology ex:RDF, ex:SPARQL .
+
+ex:Project_DRACO a schema:ResearchProject ;
+    schema:name "DRACO DataMaster" ;
+    schema:about ex:Laser_Plasma_Data, ex:Metadata, ex:Knowledge_Graph ;
+    ex:usesTechnology ex:MongoDB, ex:RDF, ex:SPARQL ;
+    schema:description "Metadata-driven knowledge graph for experimental research data." .
+
+ex:Project_MedKG a schema:ResearchProject ;
+    schema:name "Medical Ontology QA" ;
+    schema:about ex:SNOMED_CT, ex:FHIR, ex:Ontology ;
+    ex:usesTechnology ex:SPARQL, ex:LLM ;
+    schema:description "Question answering system over healthcare ontologies." .
+
+ex:Alice_Rao a schema:Person ; schema:name "Alice Rao" .
+ex:Ben_Meier a schema:Person ; schema:name "Ben Meier" .
+
+ex:Knowledge_Graph a schema:DefinedTerm ; schema:name "Knowledge Graph" .
+ex:RAG a schema:DefinedTerm ; schema:name "Retrieval Augmented Generation" .
+ex:FAIR_Data a schema:DefinedTerm ; schema:name "FAIR Data" .
+ex:Ontology a schema:DefinedTerm ; schema:name "Ontology" .
+ex:Laser_Plasma_Data a schema:DefinedTerm ; schema:name "Laser Plasma Data" .
+ex:Metadata a schema:DefinedTerm ; schema:name "Metadata" .
+ex:SNOMED_CT a schema:DefinedTerm ; schema:name "SNOMED CT" .
+ex:FHIR a schema:DefinedTerm ; schema:name "FHIR" .
+ex:RDF a schema:SoftwareApplication ; schema:name "RDF" .
+ex:SPARQL a schema:SoftwareApplication ; schema:name "SPARQL" .
+ex:LLM a schema:SoftwareApplication ; schema:name "Large Language Model" .
+ex:MongoDB a schema:SoftwareApplication ; schema:name "MongoDB" .
